@@ -1,0 +1,42 @@
+# قالب GitHub Actions: يشغّل رندر الفيديو على سيرفرات GitHub ببلاش
+# المستودع لازم يكون عام. مفيش أي أسرار أو مفاتيح هنا.
+name: render-vertical-video
+
+on:
+  workflow_dispatch:
+    inputs:
+      broll:
+        description: "مسار فيديو الخام داخل المستودع (mp4)"
+        required: true
+        default: "input/broll.mp4"
+      voice:
+        description: "مسار التعليق الصوتي داخل المستودع (wav)"
+        required: true
+        default: "input/voice.wav"
+      subs:
+        description: "مسار ملف الترجمة داخل المستودع (srt)"
+        required: true
+        default: "input/subs.srt"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Render vertical video
+        run: |
+          bash Video_Automation/render_vertical.sh \
+            "${{ inputs.broll }}" "${{ inputs.voice }}" "${{ inputs.subs }}" \
+            output/final.mp4
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video
+          path: output/final.mp4
+          if-no-files-found: error
