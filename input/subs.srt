@@ -1,0 +1,7 @@
+1
+00:00:00,300 --> 00:00:03,100
+Every day, thousands of new tokens launch on Solana.
+
+2
+00:00:03,700 --> 00:00:05,000
+Most of them are built to take your money.
